@@ -134,8 +134,10 @@ if [ "$FIREWALL_MODE" = "strict" ]; then
     echo "[$(date)] 同步成功 (严格模式)。有效白名单 IP 数量: $(echo "$IPS" | wc -l)"
 else
     # 宽松模式：仅限制 SSH 端口
-    # Level 2: Only enable DROP for SSH port
-    iptables -I INPUT 2 -p tcp --dport "$SSH_PORT" -j DROP -m comment --comment "$IPTABLES_TAG"
+    # Level 2: Loopback stays open so local tunnels can reach SSH
+    iptables -I INPUT 2 -i lo -j ACCEPT -m comment --comment "$IPTABLES_TAG"
+    # Level 3: Only enable DROP for SSH port
+    iptables -I INPUT 3 -p tcp --dport "$SSH_PORT" -j DROP -m comment --comment "$IPTABLES_TAG"
     
     echo "[$(date)] 同步成功 (宽松模式)。有效白名单 IP 数量: $(echo "$IPS" | wc -l)"
 fi
