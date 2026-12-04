@@ -207,7 +207,7 @@ else
     echo -e "${COLOR_RED}  • SSH 端口 22: 仅限白名单 ⚠️${COLOR_RESET}"
     echo -e "${COLOR_GREEN}  • 其他端口: 遵循系统默认规则${COLOR_RESET}"
 fi
-echo -e "${COLOR_YELLOW}熔断: 若 API 异常，层级防护自动失效，确保管理入口可用${COLOR_RESET}"
+echo -e "${COLOR_YELLOW}若 API 异常，继续使用上次有效的白名单${COLOR_RESET}"
 echo -e "Worker 脚本: $WORKER_SCRIPT"
 echo -e "日志文件: $LOG_FILE"
 echo -e "模式配置: $MODE_CONFIG"

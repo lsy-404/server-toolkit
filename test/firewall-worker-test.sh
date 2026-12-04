@@ -37,7 +37,8 @@ cat >"$TMP/bin/ipset" <<'MOCK'
 #!/usr/bin/env bash
 exit 0
 MOCK
-chmod +x "$TMP/bin/curl" "$TMP/bin/iptables" "$TMP/bin/ipset"
+cp "$TMP/bin/ipset" "$TMP/bin/ip6tables"
+chmod +x "$TMP/bin/curl" "$TMP/bin/iptables" "$TMP/bin/ip6tables" "$TMP/bin/ipset"
 export PATH="$TMP/bin:$PATH"
 
 sed "s|/etc/server-toolkit/device.env|$TEST_DEVICE_CONFIG|g" \

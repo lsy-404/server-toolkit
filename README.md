@@ -190,7 +190,7 @@ SYS_TOOLKIT_REPO="https://github.com/wuyilingwei/server-toolkit"
 
 - ✅ 自动从云端同步 IP 白名单
 - ✅ 使用 IPSET 高性能匹配
-- ✅ 熔断保护机制（API 失败时自动解除 DROP 规则）
+- ✅ API 失败时继续使用上次有效的白名单
 - ✅ 定时同步（每 10 分钟）
 - ✅ 层级防护策略
 

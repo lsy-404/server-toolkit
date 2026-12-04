@@ -157,7 +157,7 @@ wget -qO- https://raw.githubusercontent.com/wuyilingwei/server-toolkit/main/depl
 
 - 基于 IPSET 的白名单防护
 - 从 Vault API 动态获取白名单
-- 熔断保护机制（API 失败时自动解除拦截）
+- API 失败时继续使用上次有效的白名单
 - 定时同步（每 10 分钟）
 - 多层级防护策略
 
@@ -463,7 +463,7 @@ vault_api_call '{"ops": [...]}'
 3. **SSH 安全**
 
    - 部署前确保有备用管理入口
-   - 熔断机制避免锁死服务器
+   - API 失败时沿用上次有效的白名单
    - 定期备份白名单配置
 4. **备份建议**
 

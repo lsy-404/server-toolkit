@@ -3,6 +3,7 @@
 # This script is the template for the worker that will be deployed
 
 source /etc/environment
+[ -r /etc/server-toolkit/device.env ] && source /etc/server-toolkit/device.env
 VAULT_URL="${SYS_VAULT_URL}"
 TOKEN="${SYS_DEVICE_UUID}"
 LOG_FILE="/srv/server-toolkit/storage/cert/sync.log"
