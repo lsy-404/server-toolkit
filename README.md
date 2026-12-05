@@ -145,7 +145,7 @@ SYS_TOOLKIT_REPO="https://github.com/wuyilingwei/server-toolkit"
 2. 菜单 [9] 可随时重新检查授权、数据库响应和非空 IPv4/CIDR 白名单。
 3. 防火墙部署会先执行同一预检；通过后才安装拒绝规则。
 
-非交互部署可运行 `sudo bash /srv/server-toolkit/scripts/firewall-whitelist/deploy.sh --mode loose`。部署会确认 `cron` 正在运行并验证启动时及每 10 分钟的同步任务已写入，再设置防火墙规则。宽松模式只对 SSH 端口限制白名单来源，并放行本机回环，供本机隧道（如 FRP、Guacamole）访问 SSH。
+非交互部署可运行 `sudo bash /srv/server-toolkit/scripts/firewall-whitelist/deploy.sh --mode loose`。部署会确认 `cron` 正在运行并验证启动时及每 10 分钟的同步任务已写入，再设置防火墙规则。宽松模式只对 SSH 端口限制白名单来源，并放行本机回环，供本机隧道（如 FRP、Guacamole）访问 SSH。需要同样限制的其他端口写入 `/srv/server-toolkit/storage/firewall-whitelist/restricted_ports.conf`，每行一个或多个端口号，TCP 与 UDP 都只允许白名单来源访问，IPv6 一律拒绝；下次同步（10 分钟内）生效。
 
 ## 模块开发
 

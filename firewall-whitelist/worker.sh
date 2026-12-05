@@ -42,6 +42,10 @@ fi
 
 CACHE_FILE="$STORAGE_DIR/whitelist.last"
 
+# Extra ports that, like SSH, only whitelisted sources may reach in loose mode, one or more per line
+RESTRICTED_FILE="$STORAGE_DIR/restricted_ports.conf"
+RESTRICTED_PORTS=$(grep -v '^#' "$RESTRICTED_FILE" 2>/dev/null | grep -oE '[0-9]+' | awk '$1 >= 1 && $1 <= 65535' | sort -un)
+
 # Remove every rule this module owns from one table, including the legacy tag
 clean_rules() {
     "$1" -S INPUT | grep -e "$LEGACY_IPTABLES_TAG" -e "$IPTABLES_TAG" | sed "s/-A/$1 -D/" | bash 2>/dev/null
@@ -144,5 +148,13 @@ else
     ip6tables -I INPUT 1 -i lo -j ACCEPT -m comment --comment "$IPTABLES_TAG"
     ip6tables -I INPUT 2 -p tcp --dport "$SSH_PORT" -j DROP -m comment --comment "$IPTABLES_TAG"
 
-    echo "[$(date)] 规则已应用 (宽松模式)。有效白名单 IP 数量: $(echo "$IPS" | wc -l)"
+    # The whitelist holds IPv4 addresses only, so restricted ports are closed over IPv6
+    for port in $RESTRICTED_PORTS; do
+        for proto in tcp udp; do
+            iptables -I INPUT 4 -p "$proto" --dport "$port" -j DROP -m comment --comment "$IPTABLES_TAG"
+            ip6tables -I INPUT 3 -p "$proto" --dport "$port" -j DROP -m comment --comment "$IPTABLES_TAG"
+        done
+    done
+
+    echo "[$(date)] 规则已应用 (宽松模式)。有效白名单 IP 数量: $(echo "$IPS" | wc -l)，受限端口: $(echo $RESTRICTED_PORTS | wc -w)"
 fi
